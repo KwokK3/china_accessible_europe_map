@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9fdc990da8d0d1cefa01e68093d20530 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+<div style="position: fixed; 
+            bottom: 50px; left: 50px; width: 220px; height: 240px; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:14px; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-family: 'Microsoft YaHei', Arial, sans-serif;">
+<h4 style="margin-top: 0; color: #333; text-align: center;">🗺️ 地图图例</h4>
+<div style="margin-bottom: 8px;"><span style="color:red;">●</span> 机场</div>
+<div style="margin-bottom: 8px;"><span style="color:blue;">●</span> 景点</div>
+<div style="margin-bottom: 8px;"><span style="color:orange;">●</span> 城市</div>
+<div style="margin-bottom: 8px;"><span style="color:green;">●</span> 酒店</div>
+<div style="margin-bottom: 8px;"><span style="color:lightblue;">●</span> 活动</div>
+<div style="margin-bottom: 8px;"><span style="color:darkred;">●</span> 餐厅</div>
+<hr style="margin: 10px 0;">
+<div style="margin-bottom: 5px;"><span style="color:red; font-weight:bold;">━━━</span> 主路线</div>
+<div style="margin-bottom: 5px;"><span style="color:blue; font-weight:bold;">━━━</span> 每日行程</div>
+<hr style="margin: 10px 0;">
+<div style="font-size: 12px; color: #666; text-align: center;">
+点击标记查看详细信息<br>
+可切换不同地图图层
+</div>
+</div>
+    
+            <div class="folium-map" id="map_9fdc990da8d0d1cefa01e68093d20530" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9fdc990da8d0d1cefa01e68093d20530 = L.map(
+                "map_9fdc990da8d0d1cefa01e68093d20530",
+                {
+                    center: [48.5, 15.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c8f3bbb281f14f156f2934eb6b5b171b = L.tileLayer(
+                "http://t{s}.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS\u0026REQUEST=GetTile\u0026VERSION=1.0.0\u0026LAYER=vec\u0026STYLE=default\u0026TILEMATRIXSET=w\u0026FORMAT=tiles\u0026TILEMATRIX={z}\u0026TILEROW={y}\u0026TILECOL={x}\u0026tk=YOUR_KEY",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u5929\u5730\u56fe",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c8f3bbb281f14f156f2934eb6b5b171b.addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var tile_layer_771a6623158f1b3f41ac244cf25a8e48 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; OpenStreetMap France",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_771a6623158f1b3f41ac244cf25a8e48.addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var tile_layer_f49d5dc55c69c0d30451a9a5b02c8c09 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; CartoDB",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f49d5dc55c69c0d30451a9a5b02c8c09.addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var tile_layer_214ab18eaacf80fee53a1c42b14c186e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_214ab18eaacf80fee53a1c42b14c186e.addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var poly_line_db2ac088afb6670ea9a83ef7d039fc4e = L.polyline(
+                [[40.0725, 116.5974], [47.4369, 19.2556], [47.2277, 16.6218], [47.7389, 13.4422], [48.9744, 14.4743], [48.8127, 14.3175], [50.2327, 12.8712], [50.0755, 14.4378], [48.2082, 16.3738], [48.1103, 16.5697], [40.0725, 116.5974]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_9aa8309661fcefe263c5fd398c86327c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9fd8c6d69b5fec4335d4668ea9dee8d6 = $(`<div id="html_9fd8c6d69b5fec4335d4668ea9dee8d6" style="width: 100.0%; height: 100.0%;">主要旅行路线</div>`)[0];
+                popup_9aa8309661fcefe263c5fd398c86327c.setContent(html_9fd8c6d69b5fec4335d4668ea9dee8d6);
+            
+        
+
+        poly_line_db2ac088afb6670ea9a83ef7d039fc4e.bindPopup(popup_9aa8309661fcefe263c5fd398c86327c)
+        ;
+
+        
+    
+    
+            poly_line_db2ac088afb6670ea9a83ef7d039fc4e.bindTooltip(
+                `<div>
+                     13天欧洲行程主路线
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_41d6a942878ed650c0a3ec290dc28f2c = L.polyline(
+                [[47.4369, 19.2556], [47.5023, 19.0347], [47.5024, 19.0348], [47.4872, 19.0587], [47.4979, 19.0402], [47.505, 19.084]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_198492155cbc3f8c787920309c2e1c65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5adbd3e8ef44052b52fc15e8a391966 = $(`<div id="html_f5adbd3e8ef44052b52fc15e8a391966" style="width: 100.0%; height: 100.0%;">第2天行程路线</div>`)[0];
+                popup_198492155cbc3f8c787920309c2e1c65.setContent(html_f5adbd3e8ef44052b52fc15e8a391966);
+            
+        
+
+        poly_line_41d6a942878ed650c0a3ec290dc28f2c.bindPopup(popup_198492155cbc3f8c787920309c2e1c65)
+        ;
+
+        
+    
+    
+            poly_line_41d6a942878ed650c0a3ec290dc28f2c.bindTooltip(
+                `<div>
+                     第2天详细行程 - 2025-10-20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6efb56515fdf51d2a6164c02c2e61ec2 = L.polyline(
+                [[47.2277, 16.6218], [47.229, 16.62]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_dd9feb6c79768a2c7c8f1c51d62ced30 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3dc4f338c25f0b9d13bed406f7f1df2 = $(`<div id="html_e3dc4f338c25f0b9d13bed406f7f1df2" style="width: 100.0%; height: 100.0%;">第3天行程路线</div>`)[0];
+                popup_dd9feb6c79768a2c7c8f1c51d62ced30.setContent(html_e3dc4f338c25f0b9d13bed406f7f1df2);
+            
+        
+
+        poly_line_6efb56515fdf51d2a6164c02c2e61ec2.bindPopup(popup_dd9feb6c79768a2c7c8f1c51d62ced30)
+        ;
+
+        
+    
+    
+            poly_line_6efb56515fdf51d2a6164c02c2e61ec2.bindTooltip(
+                `<div>
+                     第3天详细行程 - 2025-10-21
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_96b9139598592f9ad88be20fb1e5a247 = L.polyline(
+                [[47.7389, 13.4422], [47.8019, 13.0464], [47.81, 13.05]],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "darkred", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_db02d22dab0774e62b8503b076d85c1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3090c4c199ab98ddb0e8da239750b803 = $(`<div id="html_3090c4c199ab98ddb0e8da239750b803" style="width: 100.0%; height: 100.0%;">第4天行程路线</div>`)[0];
+                popup_db02d22dab0774e62b8503b076d85c1e.setContent(html_3090c4c199ab98ddb0e8da239750b803);
+            
+        
+
+        poly_line_96b9139598592f9ad88be20fb1e5a247.bindPopup(popup_db02d22dab0774e62b8503b076d85c1e)
+        ;
+
+        
+    
+    
+            poly_line_96b9139598592f9ad88be20fb1e5a247.bindTooltip(
+                `<div>
+                     第4天详细行程 - 2025-10-22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1a47c946a3cd496da730ef7b95baaf74 = L.polyline(
+                [[47.8095, 13.055], [47.765, 12.75]],
+                {"bubblingMouseEvents": true, "color": "lightred", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "lightred", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_fab99ee15532d78516a93f8a10680354 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bf29ef815c0799bd2f40ff8be3c97b2 = $(`<div id="html_5bf29ef815c0799bd2f40ff8be3c97b2" style="width: 100.0%; height: 100.0%;">第5天行程路线</div>`)[0];
+                popup_fab99ee15532d78516a93f8a10680354.setContent(html_5bf29ef815c0799bd2f40ff8be3c97b2);
+            
+        
+
+        poly_line_1a47c946a3cd496da730ef7b95baaf74.bindPopup(popup_fab99ee15532d78516a93f8a10680354)
+        ;
+
+        
+    
+    
+            poly_line_1a47c946a3cd496da730ef7b95baaf74.bindTooltip(
+                `<div>
+                     第5天详细行程 - 2025-10-23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e4200a36833b20e5a7b94dadb8be97a4 = L.polyline(
+                [[48.9744, 14.4743], [48.975, 14.475]],
+                {"bubblingMouseEvents": true, "color": "beige", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "beige", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_94c9d4ccd7c4929c8b729e996e069777 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61f2e2209d4164587251562275a9f8ab = $(`<div id="html_61f2e2209d4164587251562275a9f8ab" style="width: 100.0%; height: 100.0%;">第6天行程路线</div>`)[0];
+                popup_94c9d4ccd7c4929c8b729e996e069777.setContent(html_61f2e2209d4164587251562275a9f8ab);
+            
+        
+
+        poly_line_e4200a36833b20e5a7b94dadb8be97a4.bindPopup(popup_94c9d4ccd7c4929c8b729e996e069777)
+        ;
+
+        
+    
+    
+            poly_line_e4200a36833b20e5a7b94dadb8be97a4.bindTooltip(
+                `<div>
+                     第6天详细行程 - 2025-10-24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_75808b5fef4f01d8e86596bfe1a08a5c = L.polyline(
+                [[48.8127, 14.3175], [48.813, 14.317], [48.8125, 14.318], [48.812, 14.3175], [50.2327, 12.8712], [50.233, 12.87]],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "darkblue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_213dee41c36f1a9c8a1d58cc86f8a227 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0713382806226633bc10b14b9f7f72c0 = $(`<div id="html_0713382806226633bc10b14b9f7f72c0" style="width: 100.0%; height: 100.0%;">第7天行程路线</div>`)[0];
+                popup_213dee41c36f1a9c8a1d58cc86f8a227.setContent(html_0713382806226633bc10b14b9f7f72c0);
+            
+        
+
+        poly_line_75808b5fef4f01d8e86596bfe1a08a5c.bindPopup(popup_213dee41c36f1a9c8a1d58cc86f8a227)
+        ;
+
+        
+    
+    
+            poly_line_75808b5fef4f01d8e86596bfe1a08a5c.bindTooltip(
+                `<div>
+                     第7天详细行程 - 2025-10-25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d2b1e0722e6f5bb1655ab91721d3d3f9 = L.polyline(
+                [[50.23, 12.875], [49.7384, 13.3736], [50.0755, 14.4378], [50.08, 14.5]],
+                {"bubblingMouseEvents": true, "color": "darkgreen", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "darkgreen", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_4ee62696f607607b196b3e3171808ced = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_234ea1ddd584aa94f57454a51b722b2d = $(`<div id="html_234ea1ddd584aa94f57454a51b722b2d" style="width: 100.0%; height: 100.0%;">第8天行程路线</div>`)[0];
+                popup_4ee62696f607607b196b3e3171808ced.setContent(html_234ea1ddd584aa94f57454a51b722b2d);
+            
+        
+
+        poly_line_d2b1e0722e6f5bb1655ab91721d3d3f9.bindPopup(popup_4ee62696f607607b196b3e3171808ced)
+        ;
+
+        
+    
+    
+            poly_line_d2b1e0722e6f5bb1655ab91721d3d3f9.bindTooltip(
+                `<div>
+                     第8天详细行程 - 2025-10-26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bcadc0f78bf4b1490469fc2129b9ef19 = L.polyline(
+                [[50.0865, 14.4114], [50.091, 14.4016], [50.0874, 14.4212]],
+                {"bubblingMouseEvents": true, "color": "cadetblue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "cadetblue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_e2ea2ec51fed0e80e634fc9735ba1c96 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eeacb0b449f18a5c3232880d4473a252 = $(`<div id="html_eeacb0b449f18a5c3232880d4473a252" style="width: 100.0%; height: 100.0%;">第9天行程路线</div>`)[0];
+                popup_e2ea2ec51fed0e80e634fc9735ba1c96.setContent(html_eeacb0b449f18a5c3232880d4473a252);
+            
+        
+
+        poly_line_bcadc0f78bf4b1490469fc2129b9ef19.bindPopup(popup_e2ea2ec51fed0e80e634fc9735ba1c96)
+        ;
+
+        
+    
+    
+            poly_line_bcadc0f78bf4b1490469fc2129b9ef19.bindTooltip(
+                `<div>
+                     第9天详细行程 - 2025-10-27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e051c872a73f1ff5d9bb8173ffbe56b3 = L.polyline(
+                [[48.2082, 16.3738], [48.21, 16.38]],
+                {"bubblingMouseEvents": true, "color": "darkpurple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "darkpurple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_ab7b512584d7a8f374ab83034a0c2efb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfc9aed001cdf8c8617c3900ffbcb79f = $(`<div id="html_cfc9aed001cdf8c8617c3900ffbcb79f" style="width: 100.0%; height: 100.0%;">第10天行程路线</div>`)[0];
+                popup_ab7b512584d7a8f374ab83034a0c2efb.setContent(html_cfc9aed001cdf8c8617c3900ffbcb79f);
+            
+        
+
+        poly_line_e051c872a73f1ff5d9bb8173ffbe56b3.bindPopup(popup_ab7b512584d7a8f374ab83034a0c2efb)
+        ;
+
+        
+    
+    
+            poly_line_e051c872a73f1ff5d9bb8173ffbe56b3.bindTooltip(
+                `<div>
+                     第10天详细行程 - 2025-10-28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7e452bf449599dab65ffacfb4c6d1a1d = L.polyline(
+                [[48.1847, 16.3122], [48.2008, 16.3722], [48.2036, 16.3693], [48.2085, 16.3732], [48.2056, 16.3571], [48.2103, 16.3573], [48.2055, 16.3787], [48.2065, 16.37]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+        var popup_73b716de6bf46729a682b78adcd74eb9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f40c9b8f2a3382fd29b73320824aa3d8 = $(`<div id="html_f40c9b8f2a3382fd29b73320824aa3d8" style="width: 100.0%; height: 100.0%;">第11天行程路线</div>`)[0];
+                popup_73b716de6bf46729a682b78adcd74eb9.setContent(html_f40c9b8f2a3382fd29b73320824aa3d8);
+            
+        
+
+        poly_line_7e452bf449599dab65ffacfb4c6d1a1d.bindPopup(popup_73b716de6bf46729a682b78adcd74eb9)
+        ;
+
+        
+    
+    
+            poly_line_7e452bf449599dab65ffacfb4c6d1a1d.bindTooltip(
+                `<div>
+                     第11天详细行程 - 2025-10-29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b1dc2942faf69f177001d4fe9128f19b = L.marker(
+                [40.0725, 116.5974],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_9fb93ed4139656a5e15fc228020e26c8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2340b45f465484c83b75dfcaf913ffee = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_184a28c959c80bd6696a5f9f5d6f93d9 = $(`<div id="html_184a28c959c80bd6696a5f9f5d6f93d9" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: red; margin-bottom: 10px; border-bottom: 2px solid red; padding-bottom: 5px;">     北京首都机场T3</h4>     <p><strong>类型:</strong> <span style="color: red;">机场</span></p>     <p><strong>日期:</strong> 2025-10-19 (第1天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 23:50集合<br>• 出团说明会     </div>     </div>     </div>`)[0];
+                popup_2340b45f465484c83b75dfcaf913ffee.setContent(html_184a28c959c80bd6696a5f9f5d6f93d9);
+            
+        
+
+        marker_b1dc2942faf69f177001d4fe9128f19b.bindPopup(popup_2340b45f465484c83b75dfcaf913ffee)
+        ;
+
+        
+    
+    
+            marker_b1dc2942faf69f177001d4fe9128f19b.bindTooltip(
+                `<div>
+                     北京首都机场T3 - 第1天 (2025-10-19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b1dc2942faf69f177001d4fe9128f19b.setIcon(icon_9fb93ed4139656a5e15fc228020e26c8);
+            
+    
+            var marker_4ceb0fd164b1180dad4c06b9fb28c678 = L.marker(
+                [47.4369, 19.2556],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_9ab38ff6d29850a0045ae35fe03a81d8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4ebb2cfc23ead3a5f299277054cb261a = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_a92e998aa13c988e64eacb2e5087ea78 = $(`<div id="html_a92e998aa13c988e64eacb2e5087ea78" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: orange; margin-bottom: 10px; border-bottom: 2px solid orange; padding-bottom: 5px;">     布达佩斯机场</h4>     <p><strong>类型:</strong> <span style="color: orange;">机场</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 07:10抵达     </div>     </div>     </div>`)[0];
+                popup_4ebb2cfc23ead3a5f299277054cb261a.setContent(html_a92e998aa13c988e64eacb2e5087ea78);
+            
+        
+
+        marker_4ceb0fd164b1180dad4c06b9fb28c678.bindPopup(popup_4ebb2cfc23ead3a5f299277054cb261a)
+        ;
+
+        
+    
+    
+            marker_4ceb0fd164b1180dad4c06b9fb28c678.bindTooltip(
+                `<div>
+                     布达佩斯机场 - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4ceb0fd164b1180dad4c06b9fb28c678.setIcon(icon_9ab38ff6d29850a0045ae35fe03a81d8);
+            
+    
+            var marker_600e05676b4d8fe4749d72baa31e319b = L.marker(
+                [47.5023, 19.0347],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_0df91296c0a3ec64578277dab1112d90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b715d784eaf13cd4f32c11ca852b7e7b = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_50774bbc35bb22349034ed7b4b35fe60 = $(`<div id="html_50774bbc35bb22349034ed7b4b35fe60" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     渔夫堡</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 城堡山观景<br>• 俯瞰多瑙河<br>• 30分钟游览     </div>     </div>     </div>`)[0];
+                popup_b715d784eaf13cd4f32c11ca852b7e7b.setContent(html_50774bbc35bb22349034ed7b4b35fe60);
+            
+        
+
+        marker_600e05676b4d8fe4749d72baa31e319b.bindPopup(popup_b715d784eaf13cd4f32c11ca852b7e7b)
+        ;
+
+        
+    
+    
+            marker_600e05676b4d8fe4749d72baa31e319b.bindTooltip(
+                `<div>
+                     渔夫堡 - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_600e05676b4d8fe4749d72baa31e319b.setIcon(icon_0df91296c0a3ec64578277dab1112d90);
+            
+    
+            var marker_b6b94b7a46751371ce2ec4eb67f51218 = L.marker(
+                [47.5024, 19.0348],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_fc1599c259ec9528e793ae236dc8f8f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec27ef4dad17657ae6b5a13503706b54 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c4233d8f30f7a216b1a1f9a0bd77db06 = $(`<div id="html_c4233d8f30f7a216b1a1f9a0bd77db06" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     马加什教堂</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 加冕教堂<br>• 外观10分钟<br>• 历代国王加冕地     </div>     </div>     </div>`)[0];
+                popup_ec27ef4dad17657ae6b5a13503706b54.setContent(html_c4233d8f30f7a216b1a1f9a0bd77db06);
+            
+        
+
+        marker_b6b94b7a46751371ce2ec4eb67f51218.bindPopup(popup_ec27ef4dad17657ae6b5a13503706b54)
+        ;
+
+        
+    
+    
+            marker_b6b94b7a46751371ce2ec4eb67f51218.bindTooltip(
+                `<div>
+                     马加什教堂 - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b6b94b7a46751371ce2ec4eb67f51218.setIcon(icon_fc1599c259ec9528e793ae236dc8f8f5);
+            
+    
+            var marker_ea5e51ce5827b96f79da39ad84ab2aa6 = L.marker(
+                [47.4872, 19.0587],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_97756f7e6e1c918e17eca8bdf037953b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df1e1c6adacf45913c44f6e353d20f5d = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c44e473dccbf49c261a6fe2467a93197 = $(`<div id="html_c44e473dccbf49c261a6fe2467a93197" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     中央大市场</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 新哥特式建筑<br>• 百年市场<br>• 30分钟参观     </div>     </div>     </div>`)[0];
+                popup_df1e1c6adacf45913c44f6e353d20f5d.setContent(html_c44e473dccbf49c261a6fe2467a93197);
+            
+        
+
+        marker_ea5e51ce5827b96f79da39ad84ab2aa6.bindPopup(popup_df1e1c6adacf45913c44f6e353d20f5d)
+        ;
+
+        
+    
+    
+            marker_ea5e51ce5827b96f79da39ad84ab2aa6.bindTooltip(
+                `<div>
+                     中央大市场 - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ea5e51ce5827b96f79da39ad84ab2aa6.setIcon(icon_97756f7e6e1c918e17eca8bdf037953b);
+            
+    
+            var marker_68797539b0807a12e6cfb2fe28483ed0 = L.marker(
+                [47.4979, 19.0402],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_2842f67f5c33f63cd27cca742cb9e48a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "ship",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1d5324a7c59d9cbce9a612270b7f1e23 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_4675c40d80c5aedc2830e32337a4f39e = $(`<div id="html_4675c40d80c5aedc2830e32337a4f39e" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: lightblue; margin-bottom: 10px; border-bottom: 2px solid lightblue; padding-bottom: 5px;">     多瑙河游船</h4>     <p><strong>类型:</strong> <span style="color: lightblue;">活动</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 布达佩斯游船<br>• 60分钟<br>• 两岸建筑观赏     </div>     </div>     </div>`)[0];
+                popup_1d5324a7c59d9cbce9a612270b7f1e23.setContent(html_4675c40d80c5aedc2830e32337a4f39e);
+            
+        
+
+        marker_68797539b0807a12e6cfb2fe28483ed0.bindPopup(popup_1d5324a7c59d9cbce9a612270b7f1e23)
+        ;
+
+        
+    
+    
+            marker_68797539b0807a12e6cfb2fe28483ed0.bindTooltip(
+                `<div>
+                     多瑙河游船 - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_68797539b0807a12e6cfb2fe28483ed0.setIcon(icon_2842f67f5c33f63cd27cca742cb9e48a);
+            
+    
+            var marker_f841d058e915d5b4daed1839d707be70 = L.marker(
+                [47.505, 19.084],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_7170381bfd03fae839f7e02ef49a481a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_971d5c6f104121148fcb77bab0d01886 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_64d1ba47d74ba715fb92a0f7e7263acc = $(`<div id="html_64d1ba47d74ba715fb92a0f7e7263acc" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Akeah Verdi Budapest</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-20 (第2天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +3613986400     </div>     </div>     </div>`)[0];
+                popup_971d5c6f104121148fcb77bab0d01886.setContent(html_64d1ba47d74ba715fb92a0f7e7263acc);
+            
+        
+
+        marker_f841d058e915d5b4daed1839d707be70.bindPopup(popup_971d5c6f104121148fcb77bab0d01886)
+        ;
+
+        
+    
+    
+            marker_f841d058e915d5b4daed1839d707be70.bindTooltip(
+                `<div>
+                     Akeah Verdi Budapest - 第2天 (2025-10-20)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f841d058e915d5b4daed1839d707be70.setIcon(icon_7170381bfd03fae839f7e02ef49a481a);
+            
+    
+            var marker_3f25ab07742420561d3027aaa35a3dba = L.marker(
+                [47.2277, 16.6218],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_d533221994cfae83b7d06b9e641c97cb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d41326adf7b798261ac20a234842c06c = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_707eaf0ca222a26d2c615d1508f8c1c2 = $(`<div id="html_707eaf0ca222a26d2c615d1508f8c1c2" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: orange; margin-bottom: 10px; border-bottom: 2px solid orange; padding-bottom: 5px;">     松博特海伊</h4>     <p><strong>类型:</strong> <span style="color: orange;">城市</span></p>     <p><strong>日期:</strong> 2025-10-21 (第3天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 匈牙利西部城市<br>• 200公里车程     </div>     </div>     </div>`)[0];
+                popup_d41326adf7b798261ac20a234842c06c.setContent(html_707eaf0ca222a26d2c615d1508f8c1c2);
+            
+        
+
+        marker_3f25ab07742420561d3027aaa35a3dba.bindPopup(popup_d41326adf7b798261ac20a234842c06c)
+        ;
+
+        
+    
+    
+            marker_3f25ab07742420561d3027aaa35a3dba.bindTooltip(
+                `<div>
+                     松博特海伊 - 第3天 (2025-10-21)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3f25ab07742420561d3027aaa35a3dba.setIcon(icon_d533221994cfae83b7d06b9e641c97cb);
+            
+    
+            var marker_588302c427cf25cf098bcfa2d49f65bb = L.marker(
+                [47.229, 16.62],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_111e029ae281159950036c38088d038f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3044e35174d83e20ad65c577c2629d27 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_a434efd76f9d347968c1d182348f0e49 = $(`<div id="html_a434efd76f9d347968c1d182348f0e49" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     KIRALY PARK HOTEL</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-21 (第3天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +36 30 600 7255     </div>     </div>     </div>`)[0];
+                popup_3044e35174d83e20ad65c577c2629d27.setContent(html_a434efd76f9d347968c1d182348f0e49);
+            
+        
+
+        marker_588302c427cf25cf098bcfa2d49f65bb.bindPopup(popup_3044e35174d83e20ad65c577c2629d27)
+        ;
+
+        
+    
+    
+            marker_588302c427cf25cf098bcfa2d49f65bb.bindTooltip(
+                `<div>
+                     KIRALY PARK HOTEL - 第3天 (2025-10-21)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_588302c427cf25cf098bcfa2d49f65bb.setIcon(icon_111e029ae281159950036c38088d038f);
+            
+    
+            var marker_ef09368b07442a485b70bd66cf6e391f = L.marker(
+                [47.7389, 13.4422],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_135de15068c0f388e18a939b81029c4a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69514bbeda747d91d5f85f6bac693f2f = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c11ae15826c49121deaf6ae3a389ddaa = $(`<div id="html_c11ae15826c49121deaf6ae3a389ddaa" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     圣沃尔夫冈湖</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-22 (第4天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 上帝的油画<br>• 音乐之声拍摄地<br>• 茜茜公主与弗兰茨爱情地<br>• 1小时游览     </div>     </div>     </div>`)[0];
+                popup_69514bbeda747d91d5f85f6bac693f2f.setContent(html_c11ae15826c49121deaf6ae3a389ddaa);
+            
+        
+
+        marker_ef09368b07442a485b70bd66cf6e391f.bindPopup(popup_69514bbeda747d91d5f85f6bac693f2f)
+        ;
+
+        
+    
+    
+            marker_ef09368b07442a485b70bd66cf6e391f.bindTooltip(
+                `<div>
+                     圣沃尔夫冈湖 - 第4天 (2025-10-22)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ef09368b07442a485b70bd66cf6e391f.setIcon(icon_135de15068c0f388e18a939b81029c4a);
+            
+    
+            var marker_71268818b0f55e09854150470f057f55 = L.marker(
+                [47.8019, 13.0464],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_6134a40e812d5483a396e55ba9942755 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a24521fcb0db92ccdbd8b8008a146d0 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_683d407868e91a641b4d673c0c37f863 = $(`<div id="html_683d407868e91a641b4d673c0c37f863" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     萨尔茨堡老城</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-22 (第4天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 莫扎特故乡<br>• 50公里车程     </div>     </div>     </div>`)[0];
+                popup_5a24521fcb0db92ccdbd8b8008a146d0.setContent(html_683d407868e91a641b4d673c0c37f863);
+            
+        
+
+        marker_71268818b0f55e09854150470f057f55.bindPopup(popup_5a24521fcb0db92ccdbd8b8008a146d0)
+        ;
+
+        
+    
+    
+            marker_71268818b0f55e09854150470f057f55.bindTooltip(
+                `<div>
+                     萨尔茨堡老城 - 第4天 (2025-10-22)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_71268818b0f55e09854150470f057f55.setIcon(icon_6134a40e812d5483a396e55ba9942755);
+            
+    
+            var marker_67c21a8b7f942c50c8d81716c56e1506 = L.marker(
+                [47.81, 13.05],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_477cdff5ef704468ec9fe551e0a4d1f3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33bef083b86a6b2ea0b4ae3e2e3911a8 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_349cbfa222c67938466e475668c98d28 = $(`<div id="html_349cbfa222c67938466e475668c98d28" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     HOTEL HUBERTUSHOF</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-22 (第4天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +43 6246 8970     </div>     </div>     </div>`)[0];
+                popup_33bef083b86a6b2ea0b4ae3e2e3911a8.setContent(html_349cbfa222c67938466e475668c98d28);
+            
+        
+
+        marker_67c21a8b7f942c50c8d81716c56e1506.bindPopup(popup_33bef083b86a6b2ea0b4ae3e2e3911a8)
+        ;
+
+        
+    
+    
+            marker_67c21a8b7f942c50c8d81716c56e1506.bindTooltip(
+                `<div>
+                     HOTEL HUBERTUSHOF - 第4天 (2025-10-22)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_67c21a8b7f942c50c8d81716c56e1506.setIcon(icon_477cdff5ef704468ec9fe551e0a4d1f3);
+            
+    
+            var marker_346b8a794134fb5d9d5edb4270748f2f = L.marker(
+                [47.8095, 13.055],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_76c9e284dc72f7e4265c21f943fc6bbb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9c2e43fa46df91b43638b19f263fd235 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c6489785b0f11d37bdb98968e46a9ee7 = $(`<div id="html_c6489785b0f11d37bdb98968e46a9ee7" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     萨尔茨堡市区</h4>     <p><strong>类型:</strong> <span style="color: blue;">景点</span></p>     <p><strong>日期:</strong> 2025-10-23 (第5天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 莫扎特文化体验<br>• 阿尔卑斯山区风光     </div>     </div>     </div>`)[0];
+                popup_9c2e43fa46df91b43638b19f263fd235.setContent(html_c6489785b0f11d37bdb98968e46a9ee7);
+            
+        
+
+        marker_346b8a794134fb5d9d5edb4270748f2f.bindPopup(popup_9c2e43fa46df91b43638b19f263fd235)
+        ;
+
+        
+    
+    
+            marker_346b8a794134fb5d9d5edb4270748f2f.bindTooltip(
+                `<div>
+                     萨尔茨堡市区 - 第5天 (2025-10-23)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_346b8a794134fb5d9d5edb4270748f2f.setIcon(icon_76c9e284dc72f7e4265c21f943fc6bbb);
+            
+    
+            var marker_f419bca30de9133bbffc787c10efde86 = L.marker(
+                [47.765, 12.75],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_5c4ca176656bd503185246b19dec7f77 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_07ee08e44e0c65a633c691cf7cc5a9d1 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_306429e90ff28489a842e9f0178556c6 = $(`<div id="html_306429e90ff28489a842e9f0178556c6" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Das Wiesgauer - Alpenhotel Inzell</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-23 (第5天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +4986656700     </div>     </div>     </div>`)[0];
+                popup_07ee08e44e0c65a633c691cf7cc5a9d1.setContent(html_306429e90ff28489a842e9f0178556c6);
+            
+        
+
+        marker_f419bca30de9133bbffc787c10efde86.bindPopup(popup_07ee08e44e0c65a633c691cf7cc5a9d1)
+        ;
+
+        
+    
+    
+            marker_f419bca30de9133bbffc787c10efde86.bindTooltip(
+                `<div>
+                     Das Wiesgauer - Alpenhotel Inzell - 第5天 (2025-10-23)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f419bca30de9133bbffc787c10efde86.setIcon(icon_5c4ca176656bd503185246b19dec7f77);
+            
+    
+            var marker_aa560253c2e5d36cee8a7fdec0b5e035 = L.marker(
+                [48.9744, 14.4743],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_8fe60f6ed3ce1b556a51adbec4396361 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33c64cbf1f88acf1db968148c9a89596 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_87f496d9ec96d9253b28e2f5ac995a61 = $(`<div id="html_87f496d9ec96d9253b28e2f5ac995a61" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: darkgreen; margin-bottom: 10px; border-bottom: 2px solid darkgreen; padding-bottom: 5px;">     布杰约维采</h4>     <p><strong>类型:</strong> <span style="color: darkgreen;">城市</span></p>     <p><strong>日期:</strong> 2025-10-24 (第6天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 进入捷克<br>• 初步体验捷克文化     </div>     </div>     </div>`)[0];
+                popup_33c64cbf1f88acf1db968148c9a89596.setContent(html_87f496d9ec96d9253b28e2f5ac995a61);
+            
+        
+
+        marker_aa560253c2e5d36cee8a7fdec0b5e035.bindPopup(popup_33c64cbf1f88acf1db968148c9a89596)
+        ;
+
+        
+    
+    
+            marker_aa560253c2e5d36cee8a7fdec0b5e035.bindTooltip(
+                `<div>
+                     布杰约维采 - 第6天 (2025-10-24)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aa560253c2e5d36cee8a7fdec0b5e035.setIcon(icon_8fe60f6ed3ce1b556a51adbec4396361);
+            
+    
+            var marker_62193a637943389b4e7b2a8043320244 = L.marker(
+                [48.975, 14.475],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_b62512c4ecbc7b59aca4d0ed3d84d2a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2dec0ade98643209607d2342c7343b2d = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c241cf9fbf3094f0577cdcfc5b9b3be1 = $(`<div id="html_c241cf9fbf3094f0577cdcfc5b9b3be1" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Spa Hotel Vita</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-24 (第6天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +420 387 201 009     </div>     </div>     </div>`)[0];
+                popup_2dec0ade98643209607d2342c7343b2d.setContent(html_c241cf9fbf3094f0577cdcfc5b9b3be1);
+            
+        
+
+        marker_62193a637943389b4e7b2a8043320244.bindPopup(popup_2dec0ade98643209607d2342c7343b2d)
+        ;
+
+        
+    
+    
+            marker_62193a637943389b4e7b2a8043320244.bindTooltip(
+                `<div>
+                     Spa Hotel Vita - 第6天 (2025-10-24)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_62193a637943389b4e7b2a8043320244.setIcon(icon_b62512c4ecbc7b59aca4d0ed3d84d2a2);
+            
+    
+            var marker_a5b48154991497d8ab2753c897b41e6e = L.marker(
+                [48.8127, 14.3175],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_15f3af4848fd1a4985f1e8455de7addc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_873e890d620ee274b09f4ea85fa0eb72 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_1d36f826985c1ff3c26041096a867f73 = $(`<div id="html_1d36f826985c1ff3c26041096a867f73" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     克鲁姆洛夫城堡</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 1240年建立<br>• 世界文化遗产<br>• 外观10分钟     </div>     </div>     </div>`)[0];
+                popup_873e890d620ee274b09f4ea85fa0eb72.setContent(html_1d36f826985c1ff3c26041096a867f73);
+            
+        
+
+        marker_a5b48154991497d8ab2753c897b41e6e.bindPopup(popup_873e890d620ee274b09f4ea85fa0eb72)
+        ;
+
+        
+    
+    
+            marker_a5b48154991497d8ab2753c897b41e6e.bindTooltip(
+                `<div>
+                     克鲁姆洛夫城堡 - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a5b48154991497d8ab2753c897b41e6e.setIcon(icon_15f3af4848fd1a4985f1e8455de7addc);
+            
+    
+            var marker_c93d28c5606675a6d98eceaed4cec7c0 = L.marker(
+                [48.813, 14.317],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_3c7c8695e86011ef36731e8803b11b0d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6d0e1b03a2c1d6474591a76baf8e8b1 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_738b870334d0a342fead78a1e1e4bc93 = $(`<div id="html_738b870334d0a342fead78a1e1e4bc93" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     古堡塔</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • CK小镇地标<br>• 俯瞰绝佳位置<br>• 外观10分钟     </div>     </div>     </div>`)[0];
+                popup_c6d0e1b03a2c1d6474591a76baf8e8b1.setContent(html_738b870334d0a342fead78a1e1e4bc93);
+            
+        
+
+        marker_c93d28c5606675a6d98eceaed4cec7c0.bindPopup(popup_c6d0e1b03a2c1d6474591a76baf8e8b1)
+        ;
+
+        
+    
+    
+            marker_c93d28c5606675a6d98eceaed4cec7c0.bindTooltip(
+                `<div>
+                     古堡塔 - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c93d28c5606675a6d98eceaed4cec7c0.setIcon(icon_3c7c8695e86011ef36731e8803b11b0d);
+            
+    
+            var marker_631adadced3b52e0cf9dda9e04cf409a = L.marker(
+                [48.8125, 14.318],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_166763e1b076ff23c9953134b6bbfd97 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7be9f062d360237be492c10a2904359c = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_c0325b829354723545570651acf5f8df = $(`<div id="html_c0325b829354723545570651acf5f8df" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     克鲁姆洛夫城堡花园</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 安静静谧<br>• 慢节奏风景<br>• 10分钟游览     </div>     </div>     </div>`)[0];
+                popup_7be9f062d360237be492c10a2904359c.setContent(html_c0325b829354723545570651acf5f8df);
+            
+        
+
+        marker_631adadced3b52e0cf9dda9e04cf409a.bindPopup(popup_7be9f062d360237be492c10a2904359c)
+        ;
+
+        
+    
+    
+            marker_631adadced3b52e0cf9dda9e04cf409a.bindTooltip(
+                `<div>
+                     克鲁姆洛夫城堡花园 - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_631adadced3b52e0cf9dda9e04cf409a.setIcon(icon_166763e1b076ff23c9953134b6bbfd97);
+            
+    
+            var marker_642fc6eaf58012efeecc49171be5728b = L.marker(
+                [48.812, 14.3175],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_1da9b31c5cdd6e42141e932439875b9c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f9aec3fbf6440e10eaae999778c1b146 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_4d6bc04e2b5fe4e626825cfccc715f06 = $(`<div id="html_4d6bc04e2b5fe4e626825cfccc715f06" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     斯沃诺斯基广场</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 小镇中心广场<br>• 10分钟参观     </div>     </div>     </div>`)[0];
+                popup_f9aec3fbf6440e10eaae999778c1b146.setContent(html_4d6bc04e2b5fe4e626825cfccc715f06);
+            
+        
+
+        marker_642fc6eaf58012efeecc49171be5728b.bindPopup(popup_f9aec3fbf6440e10eaae999778c1b146)
+        ;
+
+        
+    
+    
+            marker_642fc6eaf58012efeecc49171be5728b.bindTooltip(
+                `<div>
+                     斯沃诺斯基广场 - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_642fc6eaf58012efeecc49171be5728b.setIcon(icon_1da9b31c5cdd6e42141e932439875b9c);
+            
+    
+            var marker_5ca2cc7b0240ca4f307b12bfbc10507a = L.marker(
+                [50.2327, 12.8712],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_bbb3b6ea7bb7d74335b74fadabe912fd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_18466d36dedc9023f4fb5bf53ab0e63f = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_adf041c4baf52a7826e3823e6fba68bc = $(`<div id="html_adf041c4baf52a7826e3823e6fba68bc" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: pink; margin-bottom: 10px; border-bottom: 2px solid pink; padding-bottom: 5px;">     卡罗维发利温泉</h4>     <p><strong>类型:</strong> <span style="color: pink;">景点</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 温泉疗养城<br>• 32-35种矿物质<br>• 301公里车程     </div>     </div>     </div>`)[0];
+                popup_18466d36dedc9023f4fb5bf53ab0e63f.setContent(html_adf041c4baf52a7826e3823e6fba68bc);
+            
+        
+
+        marker_5ca2cc7b0240ca4f307b12bfbc10507a.bindPopup(popup_18466d36dedc9023f4fb5bf53ab0e63f)
+        ;
+
+        
+    
+    
+            marker_5ca2cc7b0240ca4f307b12bfbc10507a.bindTooltip(
+                `<div>
+                     卡罗维发利温泉 - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5ca2cc7b0240ca4f307b12bfbc10507a.setIcon(icon_bbb3b6ea7bb7d74335b74fadabe912fd);
+            
+    
+            var marker_e885095b7a1cc67892826047373727ab = L.marker(
+                [50.233, 12.87],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_332bdd5d17bc1dfbdbc930b00d1b4fb8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6c1dc1d1e956794fb4a0d531f5ce8d70 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_44ced2ffcf01cdd4d6de60f9607e4d21 = $(`<div id="html_44ced2ffcf01cdd4d6de60f9607e4d21" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Spa Hotel Anglicky Dvur</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-25 (第7天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +420 351 170 100     </div>     </div>     </div>`)[0];
+                popup_6c1dc1d1e956794fb4a0d531f5ce8d70.setContent(html_44ced2ffcf01cdd4d6de60f9607e4d21);
+            
+        
+
+        marker_e885095b7a1cc67892826047373727ab.bindPopup(popup_6c1dc1d1e956794fb4a0d531f5ce8d70)
+        ;
+
+        
+    
+    
+            marker_e885095b7a1cc67892826047373727ab.bindTooltip(
+                `<div>
+                     Spa Hotel Anglicky Dvur - 第7天 (2025-10-25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e885095b7a1cc67892826047373727ab.setIcon(icon_332bdd5d17bc1dfbdbc930b00d1b4fb8);
+            
+    
+            var marker_b24486bad0e0a1b7ad0b9e41d8c377af = L.marker(
+                [50.23, 12.875],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_f188eefeda482b96911177f2b1eb6ff7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a41f6f520bb0b55000cbe161e6e7c2e7 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_be9dfbebc72a7b73df7cdf6b1152b35a = $(`<div id="html_be9dfbebc72a7b73df7cdf6b1152b35a" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: pink; margin-bottom: 10px; border-bottom: 2px solid pink; padding-bottom: 5px;">     卡罗维发利温泉回廊</h4>     <p><strong>类型:</strong> <span style="color: pink;">景点</span></p>     <p><strong>日期:</strong> 2025-10-26 (第8天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 温泉饮用体验<br>• 各式回廊建筑     </div>     </div>     </div>`)[0];
+                popup_a41f6f520bb0b55000cbe161e6e7c2e7.setContent(html_be9dfbebc72a7b73df7cdf6b1152b35a);
+            
+        
+
+        marker_b24486bad0e0a1b7ad0b9e41d8c377af.bindPopup(popup_a41f6f520bb0b55000cbe161e6e7c2e7)
+        ;
+
+        
+    
+    
+            marker_b24486bad0e0a1b7ad0b9e41d8c377af.bindTooltip(
+                `<div>
+                     卡罗维发利温泉回廊 - 第8天 (2025-10-26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b24486bad0e0a1b7ad0b9e41d8c377af.setIcon(icon_f188eefeda482b96911177f2b1eb6ff7);
+            
+    
+            var marker_d647e2c25b999904410ba6cb478daa80 = L.marker(
+                [49.7384, 13.3736],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_0e9d14897a67e9502431e272ecdc058e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_680f28f4ad0344efbaa18233be2ec2c0 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_8d1648ac703795bddff807af7c176da5 = $(`<div id="html_8d1648ac703795bddff807af7c176da5" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: darkgreen; margin-bottom: 10px; border-bottom: 2px solid darkgreen; padding-bottom: 5px;">     皮尔森</h4>     <p><strong>类型:</strong> <span style="color: darkgreen;">城市</span></p>     <p><strong>日期:</strong> 2025-10-26 (第8天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 过境城市<br>• 82公里车程     </div>     </div>     </div>`)[0];
+                popup_680f28f4ad0344efbaa18233be2ec2c0.setContent(html_8d1648ac703795bddff807af7c176da5);
+            
+        
+
+        marker_d647e2c25b999904410ba6cb478daa80.bindPopup(popup_680f28f4ad0344efbaa18233be2ec2c0)
+        ;
+
+        
+    
+    
+            marker_d647e2c25b999904410ba6cb478daa80.bindTooltip(
+                `<div>
+                     皮尔森 - 第8天 (2025-10-26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d647e2c25b999904410ba6cb478daa80.setIcon(icon_0e9d14897a67e9502431e272ecdc058e);
+            
+    
+            var marker_a3fd1f85b1c0d5a19d2314bfccf931de = L.marker(
+                [50.0755, 14.4378],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_42c2790f22506633ebf9c3751577e835 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a1751260bb55870767ea3f7d4ee3510 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_8db670777cd681cea04a99e658c9c26e = $(`<div id="html_8db670777cd681cea04a99e658c9c26e" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: darkgreen; margin-bottom: 10px; border-bottom: 2px solid darkgreen; padding-bottom: 5px;">     布拉格</h4>     <p><strong>类型:</strong> <span style="color: darkgreen;">城市</span></p>     <p><strong>日期:</strong> 2025-10-26 (第8天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 千塔之城<br>• 102公里车程     </div>     </div>     </div>`)[0];
+                popup_5a1751260bb55870767ea3f7d4ee3510.setContent(html_8db670777cd681cea04a99e658c9c26e);
+            
+        
+
+        marker_a3fd1f85b1c0d5a19d2314bfccf931de.bindPopup(popup_5a1751260bb55870767ea3f7d4ee3510)
+        ;
+
+        
+    
+    
+            marker_a3fd1f85b1c0d5a19d2314bfccf931de.bindTooltip(
+                `<div>
+                     布拉格 - 第8天 (2025-10-26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a3fd1f85b1c0d5a19d2314bfccf931de.setIcon(icon_42c2790f22506633ebf9c3751577e835);
+            
+    
+            var marker_47510326c6c6b0d9745a27be4cdecbfe = L.marker(
+                [50.08, 14.5],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_0eacab75d15b7fb613ba13c88fa87281 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a97227cffdec086a276696bf3991a0da = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_22ddd74026fb78f2b11fec933fca59b0 = $(`<div id="html_22ddd74026fb78f2b11fec933fca59b0" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Comfort Hotel Prague City East</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-26 (第8天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +420 296 744 100     </div>     </div>     </div>`)[0];
+                popup_a97227cffdec086a276696bf3991a0da.setContent(html_22ddd74026fb78f2b11fec933fca59b0);
+            
+        
+
+        marker_47510326c6c6b0d9745a27be4cdecbfe.bindPopup(popup_a97227cffdec086a276696bf3991a0da)
+        ;
+
+        
+    
+    
+            marker_47510326c6c6b0d9745a27be4cdecbfe.bindTooltip(
+                `<div>
+                     Comfort Hotel Prague City East - 第8天 (2025-10-26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_47510326c6c6b0d9745a27be4cdecbfe.setIcon(icon_0eacab75d15b7fb613ba13c88fa87281);
+            
+    
+            var marker_6bbb4d635f97582a653601296382f522 = L.marker(
+                [50.0865, 14.4114],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_ae607870bdf2094003a1affa3a0c7e3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_52e72900c6507e41d2cb9d7e189591d8 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_a56b9b2556baecbb1a8ac49bb1bbec4c = $(`<div id="html_a56b9b2556baecbb1a8ac49bb1bbec4c" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     查理大桥</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-27 (第9天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 布拉格地标<br>• 石桥游览     </div>     </div>     </div>`)[0];
+                popup_52e72900c6507e41d2cb9d7e189591d8.setContent(html_a56b9b2556baecbb1a8ac49bb1bbec4c);
+            
+        
+
+        marker_6bbb4d635f97582a653601296382f522.bindPopup(popup_52e72900c6507e41d2cb9d7e189591d8)
+        ;
+
+        
+    
+    
+            marker_6bbb4d635f97582a653601296382f522.bindTooltip(
+                `<div>
+                     查理大桥 - 第9天 (2025-10-27)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6bbb4d635f97582a653601296382f522.setIcon(icon_ae607870bdf2094003a1affa3a0c7e3e);
+            
+    
+            var marker_1b42facfd9d37f2cf81644aa122a2cdd = L.marker(
+                [50.091, 14.4016],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_e28b333fba2d3d514ae5155263cdbcfa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5d55337c8fb1cd6e6c283472ee504cd9 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_83bfe6c2f216860c93f935d0c26a3a5d = $(`<div id="html_83bfe6c2f216860c93f935d0c26a3a5d" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     布拉格城堡</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-27 (第9天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 世界最大古堡群<br>• 深度游览     </div>     </div>     </div>`)[0];
+                popup_5d55337c8fb1cd6e6c283472ee504cd9.setContent(html_83bfe6c2f216860c93f935d0c26a3a5d);
+            
+        
+
+        marker_1b42facfd9d37f2cf81644aa122a2cdd.bindPopup(popup_5d55337c8fb1cd6e6c283472ee504cd9)
+        ;
+
+        
+    
+    
+            marker_1b42facfd9d37f2cf81644aa122a2cdd.bindTooltip(
+                `<div>
+                     布拉格城堡 - 第9天 (2025-10-27)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b42facfd9d37f2cf81644aa122a2cdd.setIcon(icon_e28b333fba2d3d514ae5155263cdbcfa);
+            
+    
+            var marker_28680692f51b23ab92309cc8b2f94adf = L.marker(
+                [50.0874, 14.4212],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_67d8feb0fc5afce57cb7eb63ae9360cb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e41fad2ca70f7300836c3dc47a7339e = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_85976176882dc56683d315a5edb58bc7 = $(`<div id="html_85976176882dc56683d315a5edb58bc7" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     布拉格老城广场</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-27 (第9天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 天文钟<br>• 老城市中心     </div>     </div>     </div>`)[0];
+                popup_9e41fad2ca70f7300836c3dc47a7339e.setContent(html_85976176882dc56683d315a5edb58bc7);
+            
+        
+
+        marker_28680692f51b23ab92309cc8b2f94adf.bindPopup(popup_9e41fad2ca70f7300836c3dc47a7339e)
+        ;
+
+        
+    
+    
+            marker_28680692f51b23ab92309cc8b2f94adf.bindTooltip(
+                `<div>
+                     布拉格老城广场 - 第9天 (2025-10-27)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_28680692f51b23ab92309cc8b2f94adf.setIcon(icon_67d8feb0fc5afce57cb7eb63ae9360cb);
+            
+    
+            var marker_c0f688ee136312ddd046f85183aca81c = L.marker(
+                [48.2082, 16.3738],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_a4a18d9f5d05fead0ba599f26fb68ec3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c3b957273ae495f52047ed6a5e15b306 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_d5bb5a9ce45ed3bc6f97ce4df246fcd7 = $(`<div id="html_d5bb5a9ce45ed3bc6f97ce4df246fcd7" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     维也纳</h4>     <p><strong>类型:</strong> <span style="color: blue;">城市</span></p>     <p><strong>日期:</strong> 2025-10-28 (第10天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 奥地利首都<br>• 330公里车程     </div>     </div>     </div>`)[0];
+                popup_c3b957273ae495f52047ed6a5e15b306.setContent(html_d5bb5a9ce45ed3bc6f97ce4df246fcd7);
+            
+        
+
+        marker_c0f688ee136312ddd046f85183aca81c.bindPopup(popup_c3b957273ae495f52047ed6a5e15b306)
+        ;
+
+        
+    
+    
+            marker_c0f688ee136312ddd046f85183aca81c.bindTooltip(
+                `<div>
+                     维也纳 - 第10天 (2025-10-28)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c0f688ee136312ddd046f85183aca81c.setIcon(icon_a4a18d9f5d05fead0ba599f26fb68ec3);
+            
+    
+            var marker_b04ef6da08f4115bd3f40fd87256d5b1 = L.marker(
+                [48.21, 16.38],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_1ddcbc058df839964836002f818d14c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8f2b23cea51662fa610f96c4461fe900 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_e3f1cd1b6b48193486258b51282f177e = $(`<div id="html_e3f1cd1b6b48193486258b51282f177e" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: green; margin-bottom: 10px; border-bottom: 2px solid green; padding-bottom: 5px;">     Arion City Hotel</h4>     <p><strong>类型:</strong> <span style="color: green;">酒店</span></p>     <p><strong>日期:</strong> 2025-10-28 (第10天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 住宿<br>• 电话: +43 (0)1 614 97     </div>     </div>     </div>`)[0];
+                popup_8f2b23cea51662fa610f96c4461fe900.setContent(html_e3f1cd1b6b48193486258b51282f177e);
+            
+        
+
+        marker_b04ef6da08f4115bd3f40fd87256d5b1.bindPopup(popup_8f2b23cea51662fa610f96c4461fe900)
+        ;
+
+        
+    
+    
+            marker_b04ef6da08f4115bd3f40fd87256d5b1.bindTooltip(
+                `<div>
+                     Arion City Hotel - 第10天 (2025-10-28)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b04ef6da08f4115bd3f40fd87256d5b1.setIcon(icon_1ddcbc058df839964836002f818d14c9);
+            
+    
+            var marker_a1484776d3adecdfe1b4e92c26d183f1 = L.marker(
+                [48.1847, 16.3122],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_a7b33fe57bb1e4a25d81992fb5d74890 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5071c48948887314526cd1966ed08575 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_8d7601757b743935b4aebdaa561977f2 = $(`<div id="html_8d7601757b743935b4aebdaa561977f2" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     美泉宫</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 哈布斯堡王朝夏宫<br>• 皇家建筑     </div>     </div>     </div>`)[0];
+                popup_5071c48948887314526cd1966ed08575.setContent(html_8d7601757b743935b4aebdaa561977f2);
+            
+        
+
+        marker_a1484776d3adecdfe1b4e92c26d183f1.bindPopup(popup_5071c48948887314526cd1966ed08575)
+        ;
+
+        
+    
+    
+            marker_a1484776d3adecdfe1b4e92c26d183f1.bindTooltip(
+                `<div>
+                     美泉宫 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a1484776d3adecdfe1b4e92c26d183f1.setIcon(icon_a7b33fe57bb1e4a25d81992fb5d74890);
+            
+    
+            var marker_ab3b5fea39b6386d9a6857593459062f = L.marker(
+                [48.2008, 16.3722],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_b7dd9d00db2bd334fe3698aa5fef2834 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_60aef8ad6455ce5d315ac6719d042c7f = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_59b0852fe37476e05663a6246ecafba5 = $(`<div id="html_59b0852fe37476e05663a6246ecafba5" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     维也纳金色大厅</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 世界五大音乐厅<br>• 入内参观30分钟<br>• 含官导讲解     </div>     </div>     </div>`)[0];
+                popup_60aef8ad6455ce5d315ac6719d042c7f.setContent(html_59b0852fe37476e05663a6246ecafba5);
+            
+        
+
+        marker_ab3b5fea39b6386d9a6857593459062f.bindPopup(popup_60aef8ad6455ce5d315ac6719d042c7f)
+        ;
+
+        
+    
+    
+            marker_ab3b5fea39b6386d9a6857593459062f.bindTooltip(
+                `<div>
+                     维也纳金色大厅 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ab3b5fea39b6386d9a6857593459062f.setIcon(icon_b7dd9d00db2bd334fe3698aa5fef2834);
+            
+    
+            var marker_9a8ce2b809f45bfaa35db89a9bab7b48 = L.marker(
+                [48.2036, 16.3693],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_f833a37816b6103f503514462c910771 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6fd1c92fdea3e9b8c903e955b1981ed0 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_7abb931abf1a4cd733343f185125770c = $(`<div id="html_7abb931abf1a4cd733343f185125770c" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     维也纳皇家歌剧院</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 世界歌剧中心<br>• 文艺复兴式建筑<br>• 外观10分钟     </div>     </div>     </div>`)[0];
+                popup_6fd1c92fdea3e9b8c903e955b1981ed0.setContent(html_7abb931abf1a4cd733343f185125770c);
+            
+        
+
+        marker_9a8ce2b809f45bfaa35db89a9bab7b48.bindPopup(popup_6fd1c92fdea3e9b8c903e955b1981ed0)
+        ;
+
+        
+    
+    
+            marker_9a8ce2b809f45bfaa35db89a9bab7b48.bindTooltip(
+                `<div>
+                     维也纳皇家歌剧院 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9a8ce2b809f45bfaa35db89a9bab7b48.setIcon(icon_f833a37816b6103f503514462c910771);
+            
+    
+            var marker_1b3c4e4caf94f62892fa8ac4c47a971f = L.marker(
+                [48.2085, 16.3732],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_40ef02a54863bfcb64b8931566a13d62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df6a8cf85d80f3e1407664ea437e0ff8 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_53f695aa0bf7bde1560655e540c6193f = $(`<div id="html_53f695aa0bf7bde1560655e540c6193f" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     圣斯特凡大教堂</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 维也纳心脏<br>• 入内游览30分钟     </div>     </div>     </div>`)[0];
+                popup_df6a8cf85d80f3e1407664ea437e0ff8.setContent(html_53f695aa0bf7bde1560655e540c6193f);
+            
+        
+
+        marker_1b3c4e4caf94f62892fa8ac4c47a971f.bindPopup(popup_df6a8cf85d80f3e1407664ea437e0ff8)
+        ;
+
+        
+    
+    
+            marker_1b3c4e4caf94f62892fa8ac4c47a971f.bindTooltip(
+                `<div>
+                     圣斯特凡大教堂 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b3c4e4caf94f62892fa8ac4c47a971f.setIcon(icon_40ef02a54863bfcb64b8931566a13d62);
+            
+    
+            var marker_de85cd77ccbf2c61920df289a4e50654 = L.marker(
+                [48.2056, 16.3571],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_b0264682d778ec3b8fabf35c34518526 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72c26ab968bdf62263ec01134148758c = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_a6e53d18cbf9b07a3652ca992bb964e9 = $(`<div id="html_a6e53d18cbf9b07a3652ca992bb964e9" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     维也纳议会大厦</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 新雅典式建筑<br>• 外观10分钟     </div>     </div>     </div>`)[0];
+                popup_72c26ab968bdf62263ec01134148758c.setContent(html_a6e53d18cbf9b07a3652ca992bb964e9);
+            
+        
+
+        marker_de85cd77ccbf2c61920df289a4e50654.bindPopup(popup_72c26ab968bdf62263ec01134148758c)
+        ;
+
+        
+    
+    
+            marker_de85cd77ccbf2c61920df289a4e50654.bindTooltip(
+                `<div>
+                     维也纳议会大厦 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_de85cd77ccbf2c61920df289a4e50654.setIcon(icon_b0264682d778ec3b8fabf35c34518526);
+            
+    
+            var marker_1268474bc607382f0aa8cd6202793541 = L.marker(
+                [48.2103, 16.3573],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_32d6fecb81643f6bfd48c7316e2be973 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f087cc13870a6bcad9348ae70f546ce = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_85c619810084bbc5c6708620ae954e70 = $(`<div id="html_85c619810084bbc5c6708620ae954e70" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     维也纳市政大厅</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 新哥特式建筑<br>• 外观10分钟     </div>     </div>     </div>`)[0];
+                popup_3f087cc13870a6bcad9348ae70f546ce.setContent(html_85c619810084bbc5c6708620ae954e70);
+            
+        
+
+        marker_1268474bc607382f0aa8cd6202793541.bindPopup(popup_3f087cc13870a6bcad9348ae70f546ce)
+        ;
+
+        
+    
+    
+            marker_1268474bc607382f0aa8cd6202793541.bindTooltip(
+                `<div>
+                     维也纳市政大厅 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1268474bc607382f0aa8cd6202793541.setIcon(icon_32d6fecb81643f6bfd48c7316e2be973);
+            
+    
+            var marker_6284269db01fcbae216a07156443e09f = L.marker(
+                [48.2055, 16.3787],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_ab776a8d30b3f83d1a1b9aace00ef391 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d5cca6c96154a8f9e3c6d9ca16b7b32 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_d83cc5044813349431f8f911e9a32bde = $(`<div id="html_d83cc5044813349431f8f911e9a32bde" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: purple; margin-bottom: 10px; border-bottom: 2px solid purple; padding-bottom: 5px;">     城市公园-施特劳斯雕像</h4>     <p><strong>类型:</strong> <span style="color: purple;">景点</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 圆舞曲之王雕像<br>• 15分钟观赏     </div>     </div>     </div>`)[0];
+                popup_0d5cca6c96154a8f9e3c6d9ca16b7b32.setContent(html_d83cc5044813349431f8f911e9a32bde);
+            
+        
+
+        marker_6284269db01fcbae216a07156443e09f.bindPopup(popup_0d5cca6c96154a8f9e3c6d9ca16b7b32)
+        ;
+
+        
+    
+    
+            marker_6284269db01fcbae216a07156443e09f.bindTooltip(
+                `<div>
+                     城市公园-施特劳斯雕像 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6284269db01fcbae216a07156443e09f.setIcon(icon_ab776a8d30b3f83d1a1b9aace00ef391);
+            
+    
+            var marker_341b69d7b710e3cbdb6d614bef8c7e93 = L.marker(
+                [48.2065, 16.37],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_1d800533da5e78384c2d31f5f10a20e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de4549bec19e9b3d08a3640095fdc4f9 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_31c988984308a641b4971e1538ddf0af = $(`<div id="html_31c988984308a641b4971e1538ddf0af" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: brown; margin-bottom: 10px; border-bottom: 2px solid brown; padding-bottom: 5px;">     Gerstner咖啡厅</h4>     <p><strong>类型:</strong> <span style="color: brown;">餐厅</span></p>     <p><strong>日期:</strong> 2025-10-29 (第11天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 1847年历史咖啡厅<br>• 维也纳咖啡+蛋糕<br>• 1小时下午茶     </div>     </div>     </div>`)[0];
+                popup_de4549bec19e9b3d08a3640095fdc4f9.setContent(html_31c988984308a641b4971e1538ddf0af);
+            
+        
+
+        marker_341b69d7b710e3cbdb6d614bef8c7e93.bindPopup(popup_de4549bec19e9b3d08a3640095fdc4f9)
+        ;
+
+        
+    
+    
+            marker_341b69d7b710e3cbdb6d614bef8c7e93.bindTooltip(
+                `<div>
+                     Gerstner咖啡厅 - 第11天 (2025-10-29)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_341b69d7b710e3cbdb6d614bef8c7e93.setIcon(icon_1d800533da5e78384c2d31f5f10a20e8);
+            
+    
+            var marker_02b2d5b439e22b11f6845d197d5ee579 = L.marker(
+                [48.1103, 16.5697],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_85d67b84917e93361ebc14505f92e5ce = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7dfa9c5bb1cf60a85a1a3e324687570a = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_e158147d09f5c571b550085b7dec1f29 = $(`<div id="html_e158147d09f5c571b550085b7dec1f29" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: blue; margin-bottom: 10px; border-bottom: 2px solid blue; padding-bottom: 5px;">     维也纳机场</h4>     <p><strong>类型:</strong> <span style="color: blue;">机场</span></p>     <p><strong>日期:</strong> 2025-10-30 (第12天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 13:00 CA842返程     </div>     </div>     </div>`)[0];
+                popup_7dfa9c5bb1cf60a85a1a3e324687570a.setContent(html_e158147d09f5c571b550085b7dec1f29);
+            
+        
+
+        marker_02b2d5b439e22b11f6845d197d5ee579.bindPopup(popup_7dfa9c5bb1cf60a85a1a3e324687570a)
+        ;
+
+        
+    
+    
+            marker_02b2d5b439e22b11f6845d197d5ee579.bindTooltip(
+                `<div>
+                     维也纳机场 - 第12天 (2025-10-30)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_02b2d5b439e22b11f6845d197d5ee579.setIcon(icon_85d67b84917e93361ebc14505f92e5ce);
+            
+    
+            var marker_cf57b6e0293b616d17b4ede0d7379330 = L.marker(
+                [40.0725, 116.5974],
+                {
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+    
+            var icon_fa0dadf12b3681b796741bcff83f82e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9ec44f80ff90fe60cde63abe14bd3061 = L.popup({
+  "maxWidth": 400,
+});
+
+        
+            
+                var html_2b79c0299797b1751d5974e915641786 = $(`<div id="html_2b79c0299797b1751d5974e915641786" style="width: 100.0%; height: 100.0%;">     <div style="width: 320px; font-family: 'Microsoft YaHei', Arial, sans-serif;">     <h4 style="color: red; margin-bottom: 10px; border-bottom: 2px solid red; padding-bottom: 5px;">     北京首都机场</h4>     <p><strong>类型:</strong> <span style="color: red;">机场</span></p>     <p><strong>日期:</strong> 2025-10-31 (第13天)</p>     <p><strong>活动安排:</strong></p>     <div style="background: #f8f9fa; padding: 8px; border-radius: 4px; margin: 5px 0;">     • 05:40抵达<br>• 旅程结束     </div>     </div>     </div>`)[0];
+                popup_9ec44f80ff90fe60cde63abe14bd3061.setContent(html_2b79c0299797b1751d5974e915641786);
+            
+        
+
+        marker_cf57b6e0293b616d17b4ede0d7379330.bindPopup(popup_9ec44f80ff90fe60cde63abe14bd3061)
+        ;
+
+        
+    
+    
+            marker_cf57b6e0293b616d17b4ede0d7379330.bindTooltip(
+                `<div>
+                     北京首都机场 - 第13天 (2025-10-31)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf57b6e0293b616d17b4ede0d7379330.setIcon(icon_fa0dadf12b3681b796741bcff83f82e2);
+            
+    
+            var layer_control_925457aea952a35db9b92b2a3a763f7f_layers = {
+                base_layers : {
+                    "\u5929\u5730\u56fe" : tile_layer_c8f3bbb281f14f156f2934eb6b5b171b,
+                    "OSM\u6cd5\u56fd\u955c\u50cf" : tile_layer_771a6623158f1b3f41ac244cf25a8e48,
+                    "CartoDB\u6d45\u8272" : tile_layer_f49d5dc55c69c0d30451a9a5b02c8c09,
+                    "OpenStreetMap" : tile_layer_214ab18eaacf80fee53a1c42b14c186e,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_925457aea952a35db9b92b2a3a763f7f = L.control.layers(
+                layer_control_925457aea952a35db9b92b2a3a763f7f_layers.base_layers,
+                layer_control_925457aea952a35db9b92b2a3a763f7f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_9fdc990da8d0d1cefa01e68093d20530);
+        
+</script>
+</html>
